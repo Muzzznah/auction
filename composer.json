@@ -9,6 +9,7 @@
     }
   ],
   "require": {
+    "monolog/monolog:": "^3.0",
     "ext-PDO": "*",
     "ext-curl": "*"
   },
