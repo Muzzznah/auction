@@ -24,8 +24,8 @@ class Database {
             //$this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         } catch (PDOException $e) {
-            die(); //$e->getMessage()
-        }
+            Logger::getLogger()->critical("could not create DB connection:", ['exception' => $e]);
+            die();        }
     }
 
     public function __destruct() {
@@ -50,8 +50,8 @@ class Database {
             }
 
         } catch (PDOException $e) {
-            die(); //$e->getMessage()
-        }
+            Logger::getLogger()->critical("could not execute query:", ['exception' => $e]);
+            die();        }
     }
 
     public function fetch(string $sql, string $class, $bindVal = null): array {
@@ -79,8 +79,8 @@ class Database {
             );
 
         } catch (ReflectionException $e) {
-            die(); //$e->getMessage()
-        }
+            Logger::getLogger()->critical("Reflection error:", ['exception' => $e]);
+            die();        }
     }
 
 
