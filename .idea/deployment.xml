@@ -5,7 +5,7 @@
       <paths name="madil">
         <serverdata>
           <mappings>
-            <mapping deploy="/public_html/Semester3/auction" local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/public_html/auction" local="$PROJECT_DIR$" web="/" />
           </mappings>
         </serverdata>
       </paths>

@@ -9,7 +9,7 @@ define("CONFIG_ADMIN", "Your Name");
 define("CONFIG_ADMINEMAIL", "MA373@myscc.ca");
 
 // URL
-define("CONFIG_URL", "https://madil.scweb.ca/Semester3/auction/");
+define("CONFIG_URL", "https://madil.scweb.ca/auction/");
 
 // Site Info
 define("CONFIG_AUCTIONNAME", "Muznah Auction Site");

@@ -1,0 +1,22 @@
+{
+  "name": "madil/auction",
+  "description": "Auction App",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Muznah Adil",
+      "email": "MA373@myscc.ca"
+    }
+  ],
+  "require": {
+    "ext-PDO": "*",
+    "ext-curl": "*"
+  },
+  "require-dev": {},
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Tests\\": "tests/"
+    }
+  }
+}
