@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="3bf80bb6-83b3-4b32-bf32-f90ebfbb46e0" name="madil">
+        <fileTransfer rootFolder="/home4/madil" accessType="SFTP" host="php.scweb.ca" port="22" sshConfigId="c4d88c95-f866-48fd-a2d4-49c6ac32ea57" sshConfig="madil@php.scweb.ca:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>
