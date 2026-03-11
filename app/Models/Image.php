@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Models;
+use App\Lib\Helper;
 
 class Image {
-
+    use Helper;
     protected static $table_name = "images";
 
     protected $id = 0;

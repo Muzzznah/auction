@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Models;
+use App\Lib\Helper;
 
 class Item {
-
+    use Helper;
     protected static $table_name = "items";
 
     protected $id = 0;

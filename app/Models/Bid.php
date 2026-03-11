@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Lib\Helper;
+
 /**
  * Class Bid
  * @package App\Models
  */
 class Bid {
-
+    use Helper;
     protected static $table_name = "bids";
 
     protected $id = 0;
