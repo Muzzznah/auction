@@ -31,17 +31,7 @@ require_once(__DIR__ . '/../bootstrap.php');
 
 <div id="container">
     <div id="bar">
-        // Code to require bar.php
+        <?php require(__DIR__ . '/bar.php'); ?>
     </div>
     <div id="main">
 
-        <p>&copy;
-            <a href="mailto:<?php echo CONFIG_ADMINEMAIL ?>">
-                <?php echo CONFIG_ADMIN ?>
-            </a>
-        </p>
-
-    </div>
-</div>
-</body>
-</html>

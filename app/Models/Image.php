@@ -2,8 +2,9 @@
 
 namespace App\Models;
 use App\Lib\Helper;
+use App\Lib\Model;
 
-class Image {
+class Image extends Model {
     use Helper;
     protected static $table_name = "images";
 

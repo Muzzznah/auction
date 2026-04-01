@@ -5,6 +5,7 @@ use PDO;
 use PDOException;
 use ReflectionClass;
 use ReflectionException;
+use RuntimeException;
 
 class Database {
     private static $databaseObj;
@@ -18,14 +19,21 @@ class Database {
 
     private function __construct() {
         try {
-            $this->connection = new PDO("mysql:host=" . DB_HOST .
-                ";dbname=" . DB_NAME, DB_USER, DB_PASSWORD);
-
-            //$this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->connection = new PDO(
+                "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
+                DB_USER,
+                DB_PASSWORD,
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+            );
 
         } catch (PDOException $e) {
             Logger::getLogger()->critical("could not create DB connection:", ['exception' => $e]);
-            die();        }
+            throw new RuntimeException(
+                "Database connection failed. Check MariaDB host, database name, username, password, and the PDO MySQL extension.",
+                0,
+                $e
+            );
+        }
     }
 
     public function __destruct() {
@@ -51,7 +59,8 @@ class Database {
 
         } catch (PDOException $e) {
             Logger::getLogger()->critical("could not execute query:", ['exception' => $e]);
-            die();        }
+            throw new RuntimeException("Database query failed: " . $e->getMessage(), 0, $e);
+        }
     }
 
     public function fetch(string $sql, string $class, $bindVal = null): array {
@@ -80,7 +89,8 @@ class Database {
 
         } catch (ReflectionException $e) {
             Logger::getLogger()->critical("Reflection error:", ['exception' => $e]);
-            die();        }
+            throw new RuntimeException("Reflection error while hydrating query results.", 0, $e);
+        }
     }
 
 

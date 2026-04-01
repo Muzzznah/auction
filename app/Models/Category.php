@@ -2,8 +2,9 @@
 
 namespace App\Models;
 use App\Lib\Helper;
+use App\Lib\Model;
 
-class Category {
+class Category extends Model {
     use Helper;
     protected static $table_name = "categories";
 

@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Lib\Helper;
+use App\Lib\Model;
 
 /**
  * Class Bid
  * @package App\Models
  */
-class Bid {
+class Bid extends Model {
     use Helper;
     protected static $table_name = "bids";
 
