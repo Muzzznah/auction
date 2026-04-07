@@ -152,7 +152,7 @@ abstract class Model {
         return $names;
     }
 
-    private function insert(): string {
+    public function insert(): string {
 
         $db = Database::getConnection();
 

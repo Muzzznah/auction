@@ -13,8 +13,14 @@ class Image extends Model {
     protected $name;
 
     public function __construct($item_id, $name) {
-
         $this->item_id = $item_id;
         $this->name = $name;
     }
+
+    public static $errorArray = [
+        'no photo' => 'You did not select a photo to upload.',
+        'exists' => 'A photo with the same name already exists',
+        'large' => 'The photo you selected is too large',
+        'invalid' => 'The photo you selected is not a valid image file'
+    ];
 }
