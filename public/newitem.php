@@ -1,5 +1,7 @@
 <?php
 
+global $session;
+
 use App\Exceptions\ClassException;
 use App\Lib\Logger;
 use App\Models\Category;
@@ -8,21 +10,23 @@ use App\Models\Item;
 require_once(__DIR__ . "/../app/bootstrap.php");
 
 // (A) If the user is not logged in, return the user to the login page
-if(!(new App\Lib\Session)->isLoggedIn()) {
+if(!$session->isLoggedIn()) {
     header("Location: index.php");
     die();
 }
 
 if(isset($_POST['submit'])) {
     // (B) Create a new item object and create a new database record with the given information
-    $item = Item::insert([
-            'category_id' => $_POST['cat'],
-            'name' => $_POST['name'],
-            'description' => $_POST['description'],
-            'end_date' => $_POST['date'],
-            'price' => $_POST['price'],
-            'user_id' => (new App\Lib\Session)->getUser()->get('id')
-    ]);
+    $item = new Item(
+            $session->getUser()->get('id'),
+            $_POST['cat'],
+            $_POST['name'],
+            $_POST['price'],
+            $_POST['description'],
+            $_POST['date']
+    );
+
+    $item->create();
 
     header("Location: addimages.php?id=" . $item->get('id'));
     die();
@@ -55,14 +59,13 @@ if(isset($_POST['submit'])) {
 
                         try {
                             // (C) Retrieve all categories from the database and return them as an array of category objects
-                            $categories = Category::findAll("cat ASC");
+                            $categories = Category::all(null, "cat ASC");
 
                         } catch(ClassException $e) {
                             Logger::getLogger()->critical("No results returned: ", ['exception' => $e]);
                             echo "No results returned";
                             die();
                         }
-                        //Display each categories properties
                         /* @var $category \App\Models\Category */
                         foreach($categories as $category) {
                             echo "<option value='" . $category->get('id') . "'>" . $category->get('cat') . "</option>";
@@ -100,4 +103,3 @@ if(isset($_POST['submit'])) {
 }
 
 require(__DIR__ . "/../app/Layouts/footer.php");
-

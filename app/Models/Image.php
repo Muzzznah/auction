@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Models;
+
 use App\Lib\Helper;
 use App\Lib\Model;
 
 class Image extends Model {
     use Helper;
+
     protected static $table_name = "images";
 
     protected $id = 0;
@@ -18,7 +20,7 @@ class Image extends Model {
     }
 
     public static $errorArray = [
-        'no photo' => 'You did not select a photo to upload.',
+        'nophoto' => 'You did not select a photo to upload.',
         'exists' => 'A photo with the same name already exists',
         'large' => 'The photo you selected is too large',
         'invalid' => 'The photo you selected is not a valid image file'

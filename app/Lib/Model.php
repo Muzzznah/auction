@@ -93,7 +93,6 @@ abstract class Model {
 
     public function create($cond = []) {
 
-        // check duplicates
         if (!empty($cond)) {
             $condObj = static::find($cond);
             if (!empty($condObj)) {
@@ -101,10 +100,7 @@ abstract class Model {
             }
         }
 
-        // insert into DB
         $newId = $this->insert();
-
-        // assign id
         $this->id = $newId;
 
         return $this;
@@ -114,14 +110,12 @@ abstract class Model {
 
         $db = Database::getConnection();
 
-        // get table fields
         $table_data = ($db->sqlQuery(
             "DESCRIBE " . static::$table_name,
             null,
             true
-        )->fetchAll(\PDO::FETCH_ASSOC));
+        )->fetchAll(PDO::FETCH_ASSOC));
 
-        // extract field names
         $table_props = array_map(function ($a) {
             return $a['Field'];
         }, $table_data);
@@ -146,19 +140,17 @@ abstract class Model {
             die();
         }
 
-        // match object props with DB fields
         $names = array_intersect_key($props, array_flip($table_props));
 
         return $names;
     }
 
-    public function insert(): string {
+    private function insert(): string {
 
         $db = Database::getConnection();
 
         $bindVals = $this->getColumnNames();
 
-        // build SQL
         $sql = "INSERT INTO " . static::$table_name . " ";
         $sql .= "(" . implode(", ", array_keys($bindVals)) . ")";
         $sql .= " VALUES (";
@@ -172,12 +164,24 @@ abstract class Model {
         $sql .= implode(", ", $bindings);
         $sql .= ")";
 
-        // execute query
         $db->sqlQuery($sql, $bindVals);
 
-        // get last inserted id
         $lastId = $db->lastInsertId();
 
         return $lastId;
+    }
+
+    public function delete() {
+
+        $db = Database::getConnection();
+
+        $sql = "DELETE FROM " . static::$table_name . " ";
+        $sql .= " WHERE id = :id";
+
+        $bindVal = ['id' => $this->id];
+
+        $result = $db->sqlQuery($sql, $bindVal);
+
+        return $result;
     }
 }

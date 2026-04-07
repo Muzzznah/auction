@@ -5,7 +5,7 @@ define('DB_PASSWORD', 'mgzugmgzug');  // See blackboard for 20-char password
 define('DB_NAME', 'madilauction');   // username followed by lowercase db
 
 // Admin Info
-define("CONFIG_ADMIN", "Your Name");
+define("CONFIG_ADMIN", "Muznah Adil");
 define("CONFIG_ADMINEMAIL", "MA373@myscc.ca");
 
 // URL
