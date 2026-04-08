@@ -184,4 +184,28 @@ abstract class Model {
 
         return $result;
     }
+
+    public function update() {
+
+        $db = Database::getConnection();
+
+        $bindVals = $this->getColumnNames();
+
+        $sql = "UPDATE " . static::$table_name . " ";
+        $sql .= " SET ";
+
+        $bindings = [];
+
+        foreach (array_keys($bindVals) as $key) {
+            $bindings[] = "`$key` = :$key";
+        }
+
+        $sql .= implode(", ", $bindings);
+        $sql .= " WHERE `id` = :id";
+
+        $result = $db->sqlQuery($sql, $bindVals);
+
+        return $result;
+    }
+
 }
