@@ -23,3 +23,19 @@ define("LOG_LOCATION", __DIR__ . "/../../logs/app.log");
 
 // Upload folder
 define("FILE_UPLOADLOC", "imgs/");
+
+
+// PayPal settings
+// PayPal OAuth credentials
+define("CLIENT_ID", "AZve90YPO93uBDbxvQg_gslKqJ1dAEvN031WgWM9xZyt0pFYbzIalU3n_QK3Rvfcqg1jVx60fUNLOsv0");
+define("CLIENT_SECRET", "ECprgRSJCCTTvqrijjuiJs-X16NeLbZlJGXM6fpUfp7SYzrCKTg_PGdwRvDJ42NJcj4b1k-Ioh8RAXOR");
+define("WEBHOOK_ID", "50731799RJ361260L");
+
+// Default currency
+define("PAYPAL_CURRENCY", "CAD");
+
+// Success URL
+define("PAYPAL_RETURNURL", CONFIG_URL . "/payment-successful.php");
+
+// Cancel URL
+define("PAYPAL_CANCELURL", CONFIG_URL . "/payment-cancelled.php");
